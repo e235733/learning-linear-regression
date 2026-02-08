@@ -50,11 +50,12 @@ def show_initial():
         axes[i].plot(lx, truth_ly[i], color='cyan')
         axes[i].plot(lx, pred_ly[i], color='red')
         axes[i].set_xlabel(f"X_{i}")
-        axes[i].set_ylabel("Y")
         axes[i].set_xlim(-RANGE, RANGE)
         axes[i].set_ylim(-RANGE*2, RANGE*2)
         axes[i].grid(True)
-    plt.suptitle(f"Initial State")
+    axes[0].set_ylabel("Y")
+    axes[0].set_title(f"Initial State")
+    plt.subplots_adjust(left=0.07, right=0.98, bottom=0.1, top=0.9, hspace=0.05, wspace=0.05)
     plt.pause(INTERVAL*5)
 
 # グラフを更新する関数
@@ -70,12 +71,14 @@ def update_plt(step):
         axes[i].plot(lx, pred_ly[i], color='red')
         # 見た目の調整
         axes[i].set_xlabel(f"X_{i}")
-        axes[i].set_ylabel("Y") 
         # 範囲設定
         axes[i].set_xlim(-RANGE, RANGE)
         axes[i].set_ylim(-RANGE*2, RANGE*2)
-        axes[i].grid(True)   # グリッド線を表示
-    plt.suptitle(f"Step: {step}")
+        axes[i].grid(True)
+    # 左端だけラベルを表示
+    axes[0].set_ylabel("Y") 
+    axes[0].set_title(f"Step: {step}")
+    plt.subplots_adjust(left=0.07, right=0.98, bottom=0.1, top=0.9, hspace=0.05, wspace=0.05)
     # 表示
     plt.pause(INTERVAL)
 
